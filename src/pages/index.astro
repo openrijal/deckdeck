@@ -1,16 +1,163 @@
 ---
-
+import SiteLayout from "../layouts/SiteLayout.astro";
+import { SITE_TAGLINE } from "../config/site";
+import Features from "../components/Features.astro";
+import Workflow from "../components/Workflow.astro";
+import Templates from "../components/Templates.astro";
+import Pricing from "../components/Pricing.astro";
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<SiteLayout
+  title="Create Stunning Presentations"
+  description={SITE_TAGLINE}
+  fullWidth={true}
+>
+  <section class="hero" id="get-started">
+    <div class="hero__backdrop
+hero__backdrop--left" aria-hidden="true"></div>
+    <div class="hero__backdrop
+hero__backdrop--right" aria-hidden="true"></div>
+    <div class="hero__content">
+      <h1 class="hero__title">
+        Create Stunning Presentations, <span>Effortlessly.</span>
+      </h1>
+      <p class="hero__subtitle">
+        Harness the power of AI and Markdown to craft compelling presentations
+        with ease.
+      </p>
+      <div class="hero__actions">
+        <a class="hero__cta" href="#features">Get Started</a>
+      </div>
+    </div>
+  </section>
+  <Features />
+  <Workflow />
+  <Templates />
+  <Pricing />
+</SiteLayout>
+<style>
+  .hero {
+    position: relative;
+    padding: 7rem 1.5rem 8rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow: hidden;
+    background:
+      radial-gradient(
+        circle at 20% 20%,
+        rgba(255, 255, 255, 0.95),
+        transparent 60%
+      ),
+      radial-gradient(
+        circle at 80% 30%,
+        rgba(210, 224, 255, 0.5),
+        transparent 55%
+      );
+    border-radius: 2.5rem;
+    margin: 0 auto 4rem;
+    max-width: var(--max-width);
+    width: min(100% - 3rem, var(--max-width));
+  }
+  .hero__content {
+    position: relative;
+    max-width: 42rem;
+    z-index: 1;
+  }
+  .hero__title {
+    font-size: clamp(2.75rem, 5vw, 4.25rem);
+    line-height: 1.05;
+    margin: 0;
+    color: var(--color-text);
+  }
+  .hero__title span {
+    display: block;
+    color: var(--color-primary);
+  }
+  .hero__subtitle {
+    margin: 1.5rem auto 2.5rem;
+    max-width: 32rem;
+    color: var(--color-muted);
+    font-size: 1.05rem;
+  }
+  .hero__actions {
+    display: flex;
+    justify-content: center;
+  }
+  .hero__cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.85rem 2.5rem;
+    border-radius: 999px;
+    background: var(--color-primary);
+    color: #fff;
+    font-weight: 600;
+    box-shadow: var(--shadow-soft);
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease,
+      background 0.2s ease;
+  }
+  .hero__cta:hover {
+    background: var(--color-primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 18px 36px rgba(47, 115, 255, 0.28);
+  }
+  .hero__backdrop {
+    position: absolute;
+    width: 34rem;
+    height: 34rem;
+    border-radius: 12rem;
+    background: rgba(210, 224, 255, 0.55);
+    filter: blur(0.5px);
+    transform: rotate(20deg);
+    z-index: 0;
+  }
+  .hero__backdrop--left {
+    top: -12rem;
+    left: -14rem;
+  }
+  .hero__backdrop--right {
+    bottom: -16rem;
+    right: -12rem;
+    background: rgba(180, 207, 255, 0.55);
+  }
+  @media (max-width: 960px) {
+    .hero {
+      margin: 0 1rem 3.5rem;
+      border-radius: 2rem;
+    }
+    .hero__backdrop {
+      width: 26rem;
+      height: 26rem;
+    }
+  }
+  @media (max-width: 640px) {
+    .hero {
+      margin: 0 0.75rem 3rem;
+      padding: 6rem 1rem 6.5rem;
+      border-radius: 1.75rem;
+    }
+    .hero__title {
+      font-size: clamp(2.3rem, 6vw, 3rem);
+    }
+    .hero__subtitle {
+      font-size: 1rem;
+      margin: 1.25rem auto 2rem;
+    }
+    .hero__backdrop {
+      width: 22rem;
+      height: 22rem;
+    }
+    .hero__backdrop--left {
+      left: -10rem;
+      top: -10rem;
+    }
+    .hero__backdrop--right {
+      right: -9rem;
+      bottom: -12rem;
+    }
+  }
+</style>

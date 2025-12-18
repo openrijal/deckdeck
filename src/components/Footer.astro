@@ -1,0 +1,50 @@
+---
+import { SITE_NAME } from "../config/site";
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="footer__inner">
+    <span>&copy; {year} {SITE_NAME}. All rights reserved.</span>
+    <div class="footer__links">
+      <a href="#privacy">Privacy</a>
+      <a href="#terms">Terms</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    padding: 3rem 1.5rem 3.5rem;
+  }
+
+  .footer__inner {
+    width: min(100%, var(--max-width));
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9rem;
+    color: var(--color-muted);
+  }
+
+  .footer__links {
+    display: flex;
+    gap: 1.25rem;
+  }
+
+  .footer__links a:hover {
+    color: var(--color-text);
+  }
+
+  @media (max-width: 640px) {
+    .footer__inner {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+  }
+</style>

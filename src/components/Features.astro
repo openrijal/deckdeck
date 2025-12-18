@@ -1,0 +1,182 @@
+---
+
+---
+
+<section id="features" class="features-section">
+    <div class="container">
+        <div class="header">
+            <h2 class="title">Features that empower you</h2>
+            <p class="subtitle">
+                Everything you need to create world-class presentations without
+                the hassle.
+            </p>
+        </div>
+
+        <div class="grid">
+            <div class="card">
+                <div class="icon">
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        ><path
+                            d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5"
+                        ></path><path d="M8.5 8.5v.01"></path><path
+                            d="M16 8v.01"></path><path
+                            d="M12 16.5a3.5 3.5 0 0 1-7 0"></path></svg
+                    >
+                </div>
+                <h3>AI-Powered Design</h3>
+                <p>
+                    Let our advanced AI analyze your content and suggest the
+                    perfect layout and imagery for every slide.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="icon">
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        ><path
+                            d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"
+                        ></path><polyline points="14 2 14 8 20 8"
+                        ></polyline><line x1="16" y1="13" x2="8" y2="13"
+                        ></line><line x1="16" y1="17" x2="8" y2="17"
+                        ></line><line x1="10" y1="9" x2="8" y2="9"></line></svg
+                    >
+                </div>
+                <h3>Markdown Native</h3>
+                <p>
+                    Write your presentations in simple Markdown. No
+                    drag-and-drop fatigue, just pure content focus.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="icon">
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        ><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"
+                        ></path></svg
+                    >
+                </div>
+                <h3>Enterprise Ready</h3>
+                <p>
+                    Secure, scalable, and collaborative. Export to high-quality
+                    PDF, PPT, or host live on the web.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .features-section {
+        padding: 6rem 1.5rem;
+        background: var(--color-surface);
+    }
+
+    .container {
+        width: min(100%, var(--max-width));
+        margin: 0 auto;
+    }
+
+    .header {
+        text-align: center;
+        max-width: 48rem;
+        margin: 0 auto 4rem;
+    }
+
+    .title {
+        font-size: 2.5rem;
+        line-height: 1.1;
+        margin-bottom: 1rem;
+        color: var(--color-text);
+    }
+
+    .subtitle {
+        font-size: 1.125rem;
+        color: var(--color-muted);
+    }
+
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+    }
+
+    .card {
+        padding: 2rem;
+        border-radius: 1.5rem;
+        background: var(--color-background);
+        border: 1px solid rgba(0, 0, 0, 0.03);
+        transition:
+            transform 0.2s ease,
+            box-shadow 0.2s ease;
+    }
+
+    /* Dark mode adjustment for card border */
+    @media (prefers-color-scheme: dark) {
+        .card {
+            border-color: rgba(255, 255, 255, 0.05);
+        }
+    }
+
+    .card:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-soft);
+    }
+
+    .icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 3rem;
+        height: 3rem;
+        margin-bottom: 1.5rem;
+        border-radius: 1rem;
+        background: rgba(47, 115, 255, 0.1);
+        color: var(--color-primary);
+    }
+
+    .icon svg {
+        width: 1.5rem;
+        height: 1.5rem;
+    }
+
+    .card h3 {
+        font-size: 1.25rem;
+        margin: 0 0 0.75rem;
+        color: var(--color-text);
+    }
+
+    .card p {
+        margin: 0;
+        color: var(--color-muted);
+        font-size: 0.95rem;
+        line-height: 1.6;
+    }
+
+    @media (max-width: 768px) {
+        .features-section {
+            padding: 4rem 1rem;
+        }
+
+        .title {
+            font-size: 2rem;
+        }
+    }
+</style>

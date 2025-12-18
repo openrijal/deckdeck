@@ -1,43 +1,44 @@
-# Astro Starter Kit: Minimal
+# deckdeck
 
-```sh
-pnpm create astro@latest -- --template minimal
+Landing page and reusable layout scaffolding for AI-assisted Markdown slide decks built with Astro.
+
+## Prerequisites
+
+- Node.js >= 18.20.8 (recommended 20.18.0)
+- pnpm (via Corepack or standalone install)
+
+> The project ships with `.node-version` to help tools like `nodenv` and `asdf` pick the compatible runtime.
+
+## Commands
+
+All commands run from the project root:
+
+| Command | Action |
+| :-- | :-- |
+| `pnpm install` | Install dependencies |
+| `pnpm dev` | Start the dev server at `http://localhost:4321` |
+| `pnpm build` | Build the production site to `dist/` |
+| `pnpm preview` | Preview the production build locally |
+
+## Structure
+
 ```
-
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
-
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
 /
-├── public/
+├── public/           # Static assets
 ├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+│   ├── components/   # Navbar, footer, and shared UI
+│   ├── layouts/      # Site-wide layout with theme
+│   ├── pages/        # Route files (landing page)
+│   └── styles/       # Global CSS tokens
+└── slides/           # Markdown decks (future)
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Development
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+1. Make sure you're using Node 18.20.8+ (`nvm use` or `nodenv install` respects `.node-version`).
+2. Install dependencies with `pnpm install`.
+3. Start iterating with `pnpm dev`.
 
-Any static assets, like images, can be placed in the `public/` directory.
+## Deploy
 
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `pnpm install`             | Installs dependencies                            |
-| `pnpm dev`             | Starts local dev server at `localhost:4321`      |
-| `pnpm build`           | Build your production site to `./dist/`          |
-| `pnpm preview`         | Preview your build locally, before deploying     |
-| `pnpm astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `pnpm astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Run `pnpm build` and deploy the `dist/` output to your target (Cloudflare Pages recommended).

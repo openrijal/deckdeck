@@ -1,0 +1,55 @@
+---
+import Navbar from "../components/Navbar.astro";
+import Footer from "../components/Footer.astro";
+import { SITE_NAME, SITE_TAGLINE } from "../config/site";
+import "../styles/global.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+  fullWidth?: boolean;
+}
+
+const {
+  title = SITE_NAME,
+  description = SITE_TAGLINE,
+  fullWidth = false,
+} = Astro.props as Props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{title === SITE_NAME ? title : `${title} · ${SITE_NAME}`}</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body class="site">
+    <Navbar />
+    <main class:list={["main", { "main--full": fullWidth }]}>
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>
+
+<style>
+  .site {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .main {
+    flex: 1;
+    width: 100%;
+    margin-top: 2rem; /* Keep top margin for nav spacing */
+  }
+
+  .main--full {
+    width: 100% !important;
+    max-width: none !important;
+  }
+</style>

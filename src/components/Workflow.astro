@@ -1,0 +1,141 @@
+---
+
+---
+
+<section id="workflow" class="workflow-section">
+    <div class="container">
+        <div class="header">
+            <h2 class="title">How it works</h2>
+            <p class="subtitle">
+                From idea to presentation in three simple steps.
+            </p>
+        </div>
+
+        <div class="steps">
+            <div class="step">
+                <div class="step-badge">1</div>
+                <div class="step-content">
+                    <h3>Write</h3>
+                    <p>
+                        Draft your content in Markdown or paste your notes.
+                        Focus on your message, not the formatting.
+                    </p>
+                </div>
+            </div>
+            <div class="connector"></div>
+            <div class="step">
+                <div class="step-badge">2</div>
+                <div class="step-content">
+                    <h3>Enhance</h3>
+                    <p>
+                        Our AI analyzes your text, selects smart layouts, and
+                        suggests relevant visuals instantly.
+                    </p>
+                </div>
+            </div>
+            <div class="connector"></div>
+            <div class="step">
+                <div class="step-badge">3</div>
+                <div class="step-content">
+                    <h3>Present</h3>
+                    <p>
+                        Export to your preferred format or present live with our
+                        interactive viewer.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .workflow-section {
+        padding: 6rem 1.5rem;
+        background: var(--color-background);
+    }
+
+    .container {
+        width: min(100%, var(--max-width));
+        margin: 0 auto;
+    }
+
+    .header {
+        text-align: center;
+        margin-bottom: 4rem;
+    }
+
+    .title {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+    }
+
+    .subtitle {
+        color: var(--color-muted);
+        font-size: 1.125rem;
+    }
+
+    .steps {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        position: relative;
+        max-width: 900px;
+        margin: 0 auto;
+    }
+
+    .step {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        z-index: 1;
+        padding: 0 1rem;
+    }
+
+    .step-badge {
+        width: 3.5rem;
+        height: 3.5rem;
+        background: var(--color-surface);
+        border: 2px solid var(--color-primary);
+        color: var(--color-primary);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+        box-shadow: var(--shadow-soft);
+    }
+
+    .step-content h3 {
+        margin: 0 0 0.5rem;
+        font-size: 1.25rem;
+    }
+
+    .step-content p {
+        margin: 0;
+        color: var(--color-muted);
+        font-size: 0.95rem;
+    }
+
+    .connector {
+        flex: 1;
+        height: 2px;
+        background: var(--color-muted);
+        opacity: 0.2;
+        margin-top: 1.75rem; /* half of badge height */
+    }
+
+    @media (max-width: 768px) {
+        .steps {
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .connector {
+            display: none;
+        }
+    }
+</style>
